@@ -21,7 +21,9 @@ type Member = Props['members'][number]
 function InviteCard({ team, invite }: { readonly team: string; readonly invite: Props['invite'] }) {
   const { post, processing } = useForm({})
   const [copied, setCopied] = useState(false)
-  const url = invite === null ? null : new URL(href(paths.join, { token: invite.token }), window.location.origin).href
+  const link = invite === null ? null : href(paths.join, { token: invite.token })
+  // A signed-in page, drawn in the browser; on the server the path stands in.
+  const url = link === null || typeof window === 'undefined' ? link : new URL(link, window.location.origin).href
 
   useEffect(() => {
     if (!copied) return
